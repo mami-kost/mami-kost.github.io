@@ -1,0 +1,270 @@
+<!DOCTYPE html>                                            <html lang="id">
+<head>                                                       <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mami Kost – Konfirmasi</title>                      <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500&display=swap');                                                
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+                                                               :root {
+      --sand:    #f5efe6;                                        --cream:   #faf6f0;
+      --brown:   #6b4c35;
+      --terr:    #c97d4e;                                        --terr-dk: #a9623a;
+      --leaf:    #7a9e7e;
+      --text:    #3a2e27;
+      --muted:   #9c8b7e;
+      --border:  #e2d5c8;                                      }                                                                                                                     body {                                                       background-color: var(--sand);
+      background-image:
+        radial-gradient(circle at 15% 85%, rgba(201,125,78,0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(122,158,126,0.14) 0%, transparent 40%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+    }
+
+    /* floating house illustration (pure CSS) */
+    .house-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .house {
+      position: relative;
+      width: 88px;
+      height: 88px;
+    }
+    /* roof */
+    .house::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 46px solid transparent;
+      border-right: 46px solid transparent;
+      border-bottom: 38px solid var(--terr);
+      filter: drop-shadow(0 2px 6px rgba(201,125,78,0.3));
+    }
+    /* chimney */
+    .house::after {
+      content: '';
+      position: absolute;
+      top: -8px; right: 20px;
+      width: 10px; height: 18px;
+      background: var(--terr-dk);
+      border-radius: 2px 2px 0 0;
+    }
+    .house-body {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 70px; height: 54px;
+      background: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: 2px 2px 4px 4px;
+      overflow: hidden;
+    }
+    /* window left */
+    .house-body::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 8px;
+      width: 16px; height: 16px;
+      background: #c8dfe8;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+    }
+    /* window right */
+    .house-body::after {
+      content: '';
+      position: absolute;
+      top: 10px; right: 8px;
+      width: 16px; height: 16px;
+      background: #c8dfe8;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+    }
+    .door {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 18px; height: 24px;
+      background: var(--brown);
+      border-radius: 9px 9px 0 0;
+    }
+    .door::after {
+      content: '';
+      position: absolute;
+      top: 50%; right: 3px;
+      transform: translateY(-50%);
+      width: 3px; height: 3px;
+      background: var(--terr);
+      border-radius: 50%;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 400px;
+      width: 100%;
+      padding: 40px 36px 36px;
+      box-shadow:
+        0 4px 24px rgba(107,76,53,0.08),
+        0 1px 4px rgba(107,76,53,0.06);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(122,158,126,0.14);
+      border: 1px solid rgba(122,158,126,0.3);
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--leaf);
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--leaf);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    /* destination chip */
+    .dest {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--sand);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      font-size: 12px;
+    }
+    .dest-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .dest-label { color: var(--muted); margin-bottom: 2px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .dest-url { color: var(--brown); font-weight: 500; word-break: break-all; }
+
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--terr);
+      color: #fff;
+      box-shadow: 0 3px 14px rgba(201,125,78,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--terr-dk);
+      box-shadow: 0 4px 18px rgba(201,125,78,0.45);
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-weight: 400;
+    }
+    .btn-cancel:hover { color: var(--brown); border-color: var(--brown); }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 32px 24px 28px; }
+      h1 { font-size: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="house-wrap">
+      <div class="house">
+        <div class="house-body">
+          <div class="door"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge">Tempat tinggal nyaman</div>
+
+    <h1>Lanjutkan ke<br>Mami Kost?</h1>
+    <p class="desc">
+      Kamu akan meninggalkan halaman ini dan diarahkan ke Mami Kost — platform pencarian kost &amp; hunian terpercaya.
+    </p>
+
+    <div class="dest">
+      <span class="dest-icon">🔗</span>
+      <div>
+        <div class="dest-label">Tempatnya</div>
+        <div class="dest-url">Kost-Kost an nyaman</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://googlee.web.id" target="_blank" rel="noopener noreferrer">
+        Lanjutkan ke Mami Kost →
+      </a>
+      <a class="btn btn-cancel" href="javascript:history.back()">
+        Kembali
+      </a>
+    </div>
+
+    <p class="footer-note">Kamu akan dibawa ke situs eksternal.</p>
+
+  </div>
+</body>
+</html>
